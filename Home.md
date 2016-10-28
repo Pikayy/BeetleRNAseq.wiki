@@ -28,7 +28,7 @@ Then
 **Compare replicates for each samples**
 
 Run PtR like so to compare the biological replicates for each of your samples.
-before that load R and install 
+Everything stored /proj/b2013028/INBOX/private/allshfile/pca.sh, before that load R and install 
 
     source("https://bioconductor.org/biocLite.R")
     biocLite("Biobase")
@@ -37,6 +37,10 @@ than run this in batch
 
     /sw/apps/bioinfo/trinity/2.1.0/milou/Analysis/DifferentialExpression/PtR --matrix /proj/b2013028/INBOX/private/rsem500/pus500.counts.matrix \
                   --samples /proj/b2013028/INBOX/private/pca/pus.txt --CPM --log2 --compare_replicates
+
+    /sw/apps/bioinfo/trinity/2.1.0/milou/Analysis/DifferentialExpression/PtR --matrix /proj/b2013028/INBOX/private/pcacalm/calmhighest500.counts.matrix \
+                  --samples /proj/b2013028/INBOX/private/pcacalm/calm.txt --CPM --log2 --compare_replicates
+
 Here, PtR reads in the matrix of counts, performs a counts-per-million (CPM) data transformation followed by a log2 transform, and then generates a multi-page pdf file (named ${sample}.rep_compare.pdf) for each of your samples, including several useful plots:
 
 **Compare Replicates Across Samples**
@@ -47,8 +51,8 @@ Now let's compare replicates across all samples. Run PtR to generate a correlati
     /sw/apps/bioinfo/trinity/2.1.0/milou/Analysis/DifferentialExpression/PtR --matrix /proj/b2013028/INBOX/private/rsem500/pus500.counts.matrix \
                                    -s /proj/b2013028/INBOX/private/pca/pus.txt --log2 --sample_cor_matrix #pus
     
-    /sw/apps/bioinfo/trinity/2.1.0/milou/Analysis/DifferentialExpression/PtR --matrix /proj/b2013028/INBOX/private/rsem500/pus500.counts.matrix \
-                                   -s /proj/b2013028/INBOX/private/pca/pus.txt --log2 --sample_cor_matrix
+    /sw/apps/bioinfo/trinity/2.1.0/milou/Analysis/DifferentialExpression/PtR --matrix /proj/b2013028/INBOX/private/pcacalm/calmhighest500.counts.matrix \
+                                   -s /proj/b2013028/INBOX/private/pcacalm/calm.txt --log2 --sample_cor_matrix #calm
 
 
 **Run Principal Component Analysis (PCA)**
@@ -56,3 +60,12 @@ Now let's compare replicates across all samples. Run PtR to generate a correlati
     /sw/apps/bioinfo/trinity/2.1.0/milou/Analysis/DifferentialExpression/PtR --matrix /proj/b2013028/INBOX/private/rsem500/pus500.counts.matrix \
     -s /proj/b2013028/INBOX/private/pca/pus.txt --log2 --prin_comp 4 #prin_comp 4 means print out 4 PCs, can always change
     
+    /sw/apps/bioinfo/trinity/2.1.0/milou/Analysis/DifferentialExpression/PtR --matrix /proj/b2013028/INBOX/private/pcacalm/calmhighest500.counts.matrix \
+    -s /proj/b2013028/INBOX/private/pcacalm/calm.txt --log2 --prin_comp 4
+
+Useful parameters for PCA
+
+    --CPM #convert to counts per million (uses sum of totals before filtering)
+    --add_prin_comp_heatmaps <int> 
+    --add_prin_comp_heatmaps <int>  #draw heatmaps for the top <int> features at each end of the prin. comp. axis.                       (requires '--prin_comp') 
+    --add_top_loadings_pc_heatmap <int>  #draw a heatmap containing the <int> top feature loadings across all PCs.
