@@ -66,6 +66,6 @@ Now let's compare replicates across all samples. Run PtR to generate a correlati
 Useful parameters for PCA
 
     --CPM #convert to counts per million (uses sum of totals before filtering)
-    --add_prin_comp_heatmaps <int> 
     --add_prin_comp_heatmaps <int>  #draw heatmaps for the top <int> features at each end of the prin. comp. axis.                       (requires '--prin_comp') 
     --add_top_loadings_pc_heatmap <int>  #draw a heatmap containing the <int> top feature loadings across all PCs.
+    --output <string>        prefix for output file (default: "\${matrix_file}.heatmap")
