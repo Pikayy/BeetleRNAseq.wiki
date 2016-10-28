@@ -42,9 +42,11 @@ Here, PtR reads in the matrix of counts, performs a counts-per-million (CPM) dat
 **Compare Replicates Across Samples**
 
 Now let's compare replicates across all samples. Run PtR to generate a correlation matrix for all sample replicates like so:
-    
+
+   
     /sw/apps/bioinfo/trinity/2.1.0/milou/Analysis/DifferentialExpression/PtR --matrix /proj/b2013028/INBOX/private/rsem500/pus500.counts.matrix \
                                    -s /proj/b2013028/INBOX/private/pca/pus.txt --log2 --sample_cor_matrix
+
 
 **Run Principal Component Analysis (PCA)**
 
