@@ -45,6 +45,9 @@ Now let's compare replicates across all samples. Run PtR to generate a correlati
 
    
     /sw/apps/bioinfo/trinity/2.1.0/milou/Analysis/DifferentialExpression/PtR --matrix /proj/b2013028/INBOX/private/rsem500/pus500.counts.matrix \
+                                   -s /proj/b2013028/INBOX/private/pca/pus.txt --log2 --sample_cor_matrix #pus
+    
+    /sw/apps/bioinfo/trinity/2.1.0/milou/Analysis/DifferentialExpression/PtR --matrix /proj/b2013028/INBOX/private/rsem500/pus500.counts.matrix \
                                    -s /proj/b2013028/INBOX/private/pca/pus.txt --log2 --sample_cor_matrix
 
 
