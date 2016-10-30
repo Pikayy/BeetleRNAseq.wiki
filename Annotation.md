@@ -1,0 +1,1 @@
+/proj/b2013028/INBOX/private/denopus/BUSCO_v1.22/hmmer-3.1b2-linux-intel-x86_64/binaries
