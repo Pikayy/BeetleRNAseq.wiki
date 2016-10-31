@@ -7,7 +7,7 @@ One way of assessing the quality of de-novo assembly is to compute N50 (at least
     module load trinity
     /sw/apps/bioinfo/trinity/2.1.0/milou/util/TrinityStats.pl  Trinity.fasta
  
-##Results of the Transcriptome Contig Nx Statistic
+###Results of the Transcriptome Contig Nx Statistic
 
 Calm:
     
@@ -63,39 +63,43 @@ Pus:
 
 ##Filtering Transcripts Based on Expression Values to get "unigenes"???still not sure
 For each transcriptome, we apply two methods to remove redundancy. In order to obtain the expression level of each transcript, We mapped all the reads back to the transcriptomes using RSEM methods (see Estimating Transcript Abundance) and got a gene matrix.
-1.  only retain the most highly expressed isoform per gene
 
-    /proj/b2013028/INBOX/private/trinityfilter/trinityrnaseq-2.2.0/util/filter_low_expr_transcripts.pl --matrix /proj/b2013028/INBOX/private/calmrsem/calm.TPM.not_cross_norm --transcripts /proj/b2013028/INBOX/private/denocalm/trinitycalm/trinity.calm.a1/calmtrinity.fasta --trinity_mode --highest_iso_only > #pushighet.fasta for pus
+First, only retain the most highly expressed isoform per gene
 
-2.  and then retained only isoforms that accounted for 51% or more of the expression for that cluster to reduce redundancy.
+    /proj/b2013028/INBOX/private/trinityfilter/trinityrnaseq-2.2.0/util/filter_low_expr_transcripts.pl --matrix /proj/b2013028/INBOX/private/calmrsem/calmiso.TPM.not_cross_norm --transcripts /proj/b2013028/INBOX/private/denocalm/trinitycalm/trinity.calm.a1/calmtrinity.fasta --trinity_mode --highest_iso_only > calmhighest.fasta
+    /sw/apps/bioinfo/trinity/2.1.0/milou/util/misc/fasta_filter_by_min_length.pl /proj/b2013028/INBOX/private/trinityfilter/calmisohighest.fasta 500 > calmisohighest500.fasta #500bp as threshold
+    #pushighet.fasta for pus
 
-##########################################################################################
-#
-#  --matrix|m <string>            expression matrix (TPM or FPKM, *not* raw counts)
-#
-#  --transcripts|t <string>       transcripts fasta file (eg. Trinity.fasta)
-#
-#
-#  # expression level filter:
-#
-#     --min_expr_any <float>      minimum expression level required across any sample (default: 0)
-#
-#  # Isoform-level filtering
-#
-#     --min_pct_dom_iso <int>         minimum percent of dominant isoform expression (default: 0)
-#          or  
-#     --highest_iso_only          only retain the most highly expressed isoform per gene (default: off)
-#                                 (mutually exclusive with --min_pct_iso param)
-#
-#     # requires gene-to-transcript mappings
-#
-#     --trinity_mode              targets are Trinity-assembled transcripts
-#         or
-#     --gene_to_trans_map <string>   file containing gene-to-transcript mappings
-#                                    (format is:   gene(tab)transcript )
-#
-#########################################################################################
-The input to the script is the matrix of transcript expression values (this would ideally be your TPM matrix - or TMM-normalized TPM matrix), and your assembled transcripts fasta file. Depending on the parameters you choose, you can filter based on minimum transcript expression levels, require some minimum percent expression of the dominant isoform, or simply retain the single most highly expressed isoform for each gene.
+Second, retained only isoforms that accounted for 51% or more of the expression for that cluster to reduce redundancy.
+    
+    /proj/b2013028/INBOX/private/trinityfilter/trinityrnaseq-2.2.0/util/filter_low_expr_transcripts.pl --matrix /proj/b2013028/INBOX/private/calmrsem/calmiso.TPM.not_cross_norm --transcripts /proj/b2013028/INBOX/private/denocalm/trinitycalm/trinity.calm.a1/calmtrinity.fasta --trinity_mode --min_pct_dom_iso 51 > calmiso51.fasta
+    /sw/apps/bioinfo/trinity/2.1.0/milou/util/misc/fasta_filter_by_min_length.pl /proj/b2013028/INBOX/private/trinityfilter/calmiso51.fasta 500 > calmiso51500.fasta
+
+The parameters used for filter_low_expr_transcripts.pl are defined as follows:
+
+
+    --matrix <string>            expression matrix (TPM or FPKM, *not* raw counts, ideally be your TPM matrix - or TMM-normalized TPM matrix
+
+    --transcripts <string>       transcripts fasta file (eg. Trinity.fasta)
+
+
+  # expression level filter:
+
+     --min_expr_any <float>      minimum expression level required across any sample (default: 0)
+
+  # Isoform-level filtering
+
+     --min_pct_dom_iso <int>         minimum percent of dominant isoform expression (default: 0)
+          or  
+     --highest_iso_only          only retain the most highly expressed isoform per gene (default: off)
+                                 (mutually exclusive with --min_pct_iso param)
+
+     # requires gene-to-transcript mappings
+
+     --trinity_mode              targets are Trinity-assembled transcripts
+         or
+     --gene_to_trans_map <string>   file containing gene-to-transcript mappings
+                                    (format is:   gene(tab)transcript )
 
 
 
@@ -129,7 +133,7 @@ All the module above can be loaded in UPPMAX by module load. But if you download
 
     export PATH=$PATH:/proj/b2013028/INBOX/private/denopus/BUSCO_v1.22/hmmer-3.1b2-linux-intel-x86_64/binaries
 
-In the following code we assess the completeness of: (/proj/b2013028/INBOX/private/allshfile/busco.sh)
+In the following code we assess the completeness of the two trancriptomes that we made for each speices in the previous section: 
 
 * Calm:
 
@@ -141,16 +145,25 @@ calmhighest500.fasta: only keep the highest expressed isoform + a minimum contig
 
 calm51500.fasta: only including isoforms that accounted for 51% or more of the expression of a gene + a minimum contig length of 500 bp
 
+    Total trinity transcripts:	47665
+    Contig N50: 1506
+    Average contig: 1232.46
 
 * Pus: same as calm
 
 pushighest500.fasta
+
+    Total trinity transcripts:	38286
+    Contig N50: 1498
+    Average contig: 1231.00
 
 pustrinity51500.fasta
 
     Total trinity transcripts:	46291
     Contig N50: 1636
     Average contig: 1299.90
+
+(/proj/b2013028/INBOX/private/allshfile/busco.sh)
 
     #!/bin/bash
 
@@ -183,28 +196,33 @@ pustrinity51500.fasta
     python /proj/b2013028/INBOX/private/denopus/BUSCO_v1.22/BUSCO_v1.22.py -o buscopus51500 -in /proj/b2013028/INBOX/private/trinityfilter/pustrinity51500.fasta -l /proj/b2013028/INBOX/private/denopus/arthropoda -m trans
 
 
-##Busco results
+###Busco results
 
-Best transcriptome of for calm: 
+Transcriptome of for calm: 
+    
+    * Best: calm51500.fasta
 
-    calmhighest500.fasta:
-    Total trinity transcripts:	31954
-    Contig N50: 1338
-    Average contig: 1140.62
+    Total trinity transcripts:	47665
+    Contig N50: 1506
+    Average contig: 1232.46
+    
+     1960    Complete BUSCOs (73.27%)
+     1654    Complete and single-copy BUSCOs
+     306     Complete and duplicated BUSCOs
+     192     Fragmented BUSCOs
+     523     Missing BUSCOs
+     2675    Total BUSCO groups searched
+    
+    calmhighest500.fasta: (66.69%)
 
-    1789 Complete BUSCOs (66.69%)	
-    1588 Complete and single-copy BUSCOs	
-    201  Complete and duplicated BUSCOs	
-    204  Fragmented BUSCOs	
-    682  Missing BUSCOs	
-    2675 Total BUSCO groups searched	
+Transcriptome of pus:
 
-Best transcriptome of pus
+    * Best: pustrinity51500.fasta:
 
-    pustrinity51500.fasta:
     Total trinity transcripts:	46291
     Contig N50: 1636
     Average contig: 1299.90
+
     1929 Complete BUSCOs (72.11%)
     1672 Complete and single-copy BUSCOs
     257  Complete and duplicated BUSCOs	
@@ -212,13 +230,8 @@ Best transcriptome of pus
     533  Missing BUSCOs
     2675 Total BUSCO groups searched
 
+    pushighest500.fasta: (66.46%)
 
-``Final calm transcriptome:``
-``/proj/b2013028/INBOX/private/trinityfilter/calmhighest500.fasta``
-
-``Final pus transcriptome:``
-``/proj/b2013028/INBOX/private/trinityfilter/pustrinity500.fasta``
-
-``Next, identify the Gene/Transcript relationships like so:``
+According to the busco results and basic statistics of both transcriptomes, the best transcriptome for both species is the one which filters for isoforms that accounted for 51% or more of the expression of a gene + a minimum contig length of 500 bp 
 
    ``/sw/apps/bioinfo/trinity/2.1.0/milou/util/support_scripts/get_Trinity_gene_to_trans_map.pl /proj/b2013028/INBOX/private/trinityfilter/pustrinity500.fasta >  Trinitypus.fasta.gene_trans_map``
