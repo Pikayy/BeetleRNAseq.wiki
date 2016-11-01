@@ -7,7 +7,7 @@ One way of assessing the quality of de-novo assembly is to compute N50 (at least
     module load trinity
     /sw/apps/bioinfo/trinity/2.1.0/milou/util/TrinityStats.pl  Trinity.fasta
  
-###Results of the Transcriptome Contig Nx Statistic
+###Results of the Transcriptome Contig Nx Statistic of the raw output from trinity
 
 Calm:
     
@@ -139,16 +139,16 @@ In the following code we assess the completeness of the two trancriptomes that w
 
 calmhighest500.fasta: only keep the highest expressed isoform + a minimum contig length of 500 bp
 
-    Total trinity transcripts:	31954
-    Contig N50: 1338
-    Average contig: 1140.62
-
+    Total trinity transcripts:	39776
+    Contig N50: 1395
+    Average contig: 1175.45
+    Total assembled bases: 46754593
 calm51500.fasta: only including isoforms that accounted for 51% or more of the expression of a gene + a minimum contig length of 500 bp
 
     Total trinity transcripts:	47665
     Contig N50: 1506
     Average contig: 1232.46
-
+    Total assembled bases: 58745284
 * Pus: same as calm
 
 pushighest500.fasta
@@ -156,12 +156,14 @@ pushighest500.fasta
     Total trinity transcripts:	38286
     Contig N50: 1498
     Average contig: 1231.00
+    Total assembled bases: 47130136
 
 pustrinity51500.fasta
 
     Total trinity transcripts:	46291
     Contig N50: 1636
     Average contig: 1299.90
+    Total assembled bases: 60173611
 
 (/proj/b2013028/INBOX/private/allshfile/busco.sh)
 
