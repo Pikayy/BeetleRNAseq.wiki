@@ -1,4 +1,4 @@
-* Quality control
+* [Quality control]
 https://github.com/xuuuuuuuuya/beetleRNAseq/wiki/Quality-control
 
 * rRNA removal
