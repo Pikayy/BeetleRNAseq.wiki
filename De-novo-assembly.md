@@ -20,8 +20,6 @@ As we talked in previous pages, trimmomatic is included in trinity pipeline for 
 * Trinity first normalizes each set of reads (if it instead normalized all at once it might run out of RAM) before finally combining the remainder and normalizing a final time (--normalize_by_read_set)
 
 * We ran 2 assemblies (one for G. calmariensis, and one for G. pusilla).
-
-
     #!/bin/bash
 
     #SBATCH -A b2013028
