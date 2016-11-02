@@ -1,4 +1,4 @@
-Use SortMeRNA for rRNA removal
+Manual of using SortMeRNA for rRNA removal can be found here
 
 https://github.com/biomendi/QUICK-GUIDE-TO-BUILD-DE-NOVO-ASSEMBLIES/wiki/rRNA-removal
 
