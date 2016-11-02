@@ -41,3 +41,7 @@ We ran 2 assemblies (one for G. calmariensis, and one for G. pusilla).
     /home/xuyue/beetle/rRNAremoval/X8112_non_rRNA_2.fq.gz \
     --CPU 16 --trimmomatic --quality_trimming_params "ILLUMINACLIP:/home/xuyue/beetle/rRNAremoval/TruSeq_adapters.fa:2:30:10 SLIDINGWINDOW:5:20 LEADING:5 TRAILING:5 MINLEN:50" --normalize_reads --normalize_by_read_set --output trinity.pus.a1
 
+##Backup the output of the assembly
+The output of trinity is called Trinity.fasta and the results are written to the directory trinity.pus.a1. It's a good idea to copy the output somewhere else (to a dropbox maybe). E.g.:
+cp trinity.pus.a1/Trinity.fasta ./pus_Trinity.fasta
+
