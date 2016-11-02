@@ -1,7 +1,7 @@
 * [Quality control]
-https://github.com/xuuuuuuuuya/beetleRNAseq/wiki/Quality-control
+[https://github.com/xuuuuuuuuya/beetleRNAseq/wiki/Quality-control]
 
-* rRNA removal
+* [rRNA removal]
 https://github.com/xuuuuuuuuya/beetleRNAseq/wiki/rRNA-removal
 
 * Quality trimming & adapter removal
