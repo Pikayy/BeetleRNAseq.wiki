@@ -3,6 +3,7 @@ Use SortMeRNA for rRNA removal
 https://github.com/biomendi/QUICK-GUIDE-TO-BUILD-DE-NOVO-ASSEMBLIES/wiki/rRNA-removal
 
 First creat a symbolic link of all your reads to your working directory:
+    
     for i in /proj/b2013028/INBOX/P.Hamback_14_01/**/pus*/*.fastq
     do ln -s $i
     done
