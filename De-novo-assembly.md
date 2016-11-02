@@ -43,5 +43,5 @@ We ran 2 assemblies (one for G. calmariensis, and one for G. pusilla).
 
 ##Backup the output of the assembly
 The output of trinity is called Trinity.fasta and the results are written to the directory trinity.pus.a1. It's a good idea to copy the output somewhere else (to a dropbox maybe). E.g.:
-cp trinity.pus.a1/Trinity.fasta ./pus_Trinity.fasta
+    cp trinity.pus.a1/Trinity.fasta ./pus_Trinity.fasta
 
