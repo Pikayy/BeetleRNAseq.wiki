@@ -32,6 +32,7 @@ Everything stored /proj/b2013028/INBOX/private/allshfile/pca.sh, before that loa
 
     source("https://bioconductor.org/biocLite.R")
     biocLite("Biobase")
+    biocLite("qvalue")
 
 than run this in batch
 
@@ -55,11 +56,12 @@ Now let's compare replicates across all samples. Run PtR to generate a correlati
                                    -s /proj/b2013028/INBOX/private/pcacalm/calm.txt --log2 --sample_cor_matrix #calm
 
 
-**Run Principal Component Analysis (PCA)**
+**Run Principal Component Analysis (PCA)** 
 
-    /sw/apps/bioinfo/trinity/2.1.0/milou/Analysis/DifferentialExpression/PtR --matrix /proj/b2013028/INBOX/private/rsem500/pus500.counts.matrix \
+    /sw/apps/bioinfo/trinity/2.1.0/milou/Analysis/DifferentialExpression/PtR --matrix /proj/b2013028/INBOX/private/rsem500/pus500.TMMcounts.matrix \
     -s /proj/b2013028/INBOX/private/pca/pus.txt --log2 --prin_comp 4 #prin_comp 4 means print out 4 PCs, can always change
-    
+    #use normalized matrix for PCA plotting
+
     /sw/apps/bioinfo/trinity/2.1.0/milou/Analysis/DifferentialExpression/PtR --matrix /proj/b2013028/INBOX/private/pcacalm/calmhighest500.counts.matrix \
     -s /proj/b2013028/INBOX/private/pcacalm/calm.txt --log2 --prin_comp 4
 
