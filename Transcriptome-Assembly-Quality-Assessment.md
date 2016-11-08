@@ -69,6 +69,12 @@ Pus:
 	Total assembled bases: 206000170
 
 ##Filtering Transcripts Based on Expression Values to get "unigenes"???still not sure
+
+###filter by longest isoform
+
+
+
+###filter by expression level
 For each transcriptome, we apply two methods to remove redundancy. In order to obtain the expression level of each transcript, We mapped all the reads back to the transcriptomes using RSEM methods (see Estimating Transcript Abundance) and got a gene matrix.
 
 First, only retain the most highly expressed isoform per gene
@@ -144,19 +150,35 @@ In the following code we assess the completeness of the two trancriptomes that w
 
 * Calm:
 
+longestisocalm500.fasta
+    
+    Total trinity transcripts:	44150
+    Contig N50: 1701
+    Average contig: 1321.22
+    Total assembled bases: 58331816
+
 calmhighest500.fasta: only keep the highest expressed isoform + a minimum contig length of 500 bp
 
     Total trinity transcripts:	39776
     Contig N50: 1395
     Average contig: 1175.45
     Total assembled bases: 46754593
+
 calm51500.fasta: only including isoforms that accounted for 51% or more of the expression of a gene + a minimum contig length of 500 bp
 
     Total trinity transcripts:	47665
     Contig N50: 1506
     Average contig: 1232.46
     Total assembled bases: 58745284
+
 * Pus: same as calm
+     
+longestisopus500.fasta
+
+    Total trinity transcripts:	42493
+    Contig N50: 1947
+    Average contig: 1433.15
+    Total assembled bases: 60899055
 
 pushighest500.fasta
 
@@ -209,7 +231,22 @@ pustrinity51500.fasta
 
 Transcriptome of for calm: 
     
-    * Best: calm51500.fasta
+    * Best: 
+
+    longestisocalm500.fasta
+    
+    Total trinity transcripts:	44150
+    Contig N50: 1701
+    Average contig: 1321.22
+ 
+    2145 Complete BUSCOs(80.19%)
+    1905 Complete and single-copy BUSCOs
+    240  Complete and duplicated BUSCOs
+    209  Fragmented BUSCOs
+    321  Missing BUSCOs
+    2675 Total BUSCO groups searched
+
+    calm51500.fasta
 
     Total trinity transcripts:	47665
     Contig N50: 1506
@@ -226,7 +263,22 @@ Transcriptome of for calm:
 
 Transcriptome of pus:
 
-    * Best: pustrinity51500.fasta:
+    * Best: 
+
+    longestisopus500.fasta
+
+    Total trinity transcripts:	42493
+    Contig N50: 1947
+    Average contig: 1433.15
+
+    2099 Complete BUSCOs(78.47%)
+    1909 Complete and single-copy BUSCOs
+    190  Complete and duplicated BUSCOs
+    246  Fragmented BUSCOs
+    330  Missing BUSCOs
+    2675 Total BUSCO groups searched
+
+    pustrinity51500.fasta:
 
     Total trinity transcripts:	46291
     Contig N50: 1636
