@@ -1,5 +1,7 @@
 Welcome to the beetleRNAseq wiki!
 
+Pus
+
 All the samples in 12h are generated 1 year before others, when performing PCA better remove them
 
     cut -f 1-24 pus500.TMM.EXPR.matrix > pus500no12.TMM.EXPR.matrix
@@ -8,8 +10,13 @@ Then remove samples from lane 6 which showed large amount of duplications
 
     cut -f 1-21 pus500.TMM.EXPR.matrix > pus500no12no6.TMM.EXPR.matrix
 
+Calm
 
+    cut -f 1-24,29-35 calm51500.TMM.EXPR.matrix > calm51500no12.TMM.EXPR.matrix
 
+    cut -f 1-7,9-14,16-17,20-23,29-30,32-35 pus500.TMM.EXPR.matrix > calm51500no12no6.TMM.EXPR.matrix
+
+    
 
 **Compare replicates for each samples**
 
