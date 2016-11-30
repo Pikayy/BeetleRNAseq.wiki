@@ -1,4 +1,16 @@
-    #!/bin/bash
+
+Drosophila database
+
+    wget ftp://ftp.ensembl.org/pub/current_fasta/drosophila_melanogaster/pep/Drosophila_melanogaster.BDGP6.pep.all.fa.gz
+
+
+Arthropods database
+
+    wget ftp://ftp.ebi.ac.uk/pub/databases/fastafiles/uniprot/uniprotkb_arthropoda.gz
+
+
+
+     #!/bin/bash
 
     #SBATCH -A b2013028
     #SBATCH -p core
