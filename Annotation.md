@@ -34,7 +34,7 @@ Run trinotate
     module load blast/2.2.31+
     module load cd-hit
 
-    cd /proj/b2013028/INBOX/private/annotation
-    /sw/apps/bioinfo/trinity/2.1.0/milou/util/support_scripts/get_Trinity_gene_to_trans_map.pl /proj/b2013028/INBOX/private/annotation/pustrinity51500.fasta > Pus_Trinity.fasta.gene_trans_map
+    cd /proj/b2013028/INBOX/private/pusannotation
+    /sw/apps/bioinfo/trinity/2.1.0/milou/util/support_scripts/get_Trinity_gene_to_trans_map.pl /proj/b2013028/INBOX/private/pusannotation/pustrinity51500.fasta > Pus_Trinity.fasta.gene_trans_map
     /proj/b2013028/nobackup/xuyue/gene_annotation/Trinotate-3.0.1/auto/autoTrinotate.pl --Trinotate_sqlite /proj/b2013028/nobackup/xuyue/gene_annotation/Trinotate.sqlite\
-     --transcripts /proj/b2013028/INBOX/private/annotation/pustrinity51500.fasta --gene_to_trans_map /proj/b2013028/INBOX/private/annotation/Pus_Trinity.fasta.gene_trans_map --conf /proj/b2013028/nobackup/xuyue/gene_annotation/conf.txt --CPU 12
+     --transcripts /proj/b2013028/INBOX/private/pusannotation/pustrinity51500.fasta --gene_to_trans_map /proj/b2013028/INBOX/private/pusannotation/Pus_Trinity.fasta.gene_trans_map --conf /proj/b2013028/nobackup/xuyue/gene_annotation/conf.txt --CPU 12
