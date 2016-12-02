@@ -10,6 +10,9 @@ Arthropods database
 
 Prepare database
 
+At the first place my plan was to annotate using trinotate, however, trinotate has very strict rules for database (uniprot), which did not fit my needs. So I switched to blast2go.
+
+Trinotate:
 
     cd /proj/b2013028/INBOX/private/pusannotation
 
@@ -38,3 +41,15 @@ Run trinotate
     /sw/apps/bioinfo/trinity/2.1.0/milou/util/support_scripts/get_Trinity_gene_to_trans_map.pl /proj/b2013028/INBOX/private/pusannotation/pustrinity51500.fasta > Pus_Trinity.fasta.gene_trans_map
     /proj/b2013028/nobackup/xuyue/gene_annotation/Trinotate-3.0.1/auto/autoTrinotate.pl --Trinotate_sqlite /proj/b2013028/nobackup/xuyue/gene_annotation/Trinotate.sqlite\
      --transcripts /proj/b2013028/INBOX/private/pusannotation/pustrinity51500.fasta --gene_to_trans_map /proj/b2013028/INBOX/private/pusannotation/Pus_Trinity.fasta.gene_trans_map --conf /proj/b2013028/nobackup/xuyue/gene_annotation/conf.txt --CPU 12
+
+
+Free archive of blast2go only allows you to do everything locally. The idea was to first compare the transcriptome with the D. melanogaster proteome.Than compare those without hits with arthropods database. (use the perl file in trinityunigenes/remove_sequence_in_the_list.pl)
+
+How to to delete lines in one file from another file
+
+    grep -v -x -f listtodelete.txt wholelist.txt  # to delete lines from listtodelete.txt from wholelist.txt
+    Explanation:
+    -v to select non-matching lines
+    -x to match whole lines only
+    -f f2 to get patterns from f2
+
