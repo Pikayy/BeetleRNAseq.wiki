@@ -45,6 +45,8 @@ Run trinotate
 
 Free archive of blast2go only allows you to do everything locally. The idea was to first compare the transcriptome with the D. melanogaster proteome.Than compare those without hits with arthropods database. (use the perl file in trinityunigenes/remove_sequence_in_the_list.pl)
 
+    perl remove_sequence_in_the_list.pl pustrinity51500.fasta listoftranscriptstoremove.txt output.fasta
+
 How to to delete lines in one file from another file
 
     grep -v -x -f listtodelete.txt wholelist.txt  # to delete lines from listtodelete.txt from wholelist.txt
