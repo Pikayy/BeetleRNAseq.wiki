@@ -1,0 +1,1 @@
+/sw/apps/bioinfo/trinity/2.1.0/milou/util/analyze_blastPlus_topHit_coverage.pl pusblastdroso.out6 /proj/b2013028/nobackup/xuyue2/pusf_0317.fasta drosoph.fasta
