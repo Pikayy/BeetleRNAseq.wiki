@@ -1,0 +1,7 @@
+This step can be performed for further filtering of Trinity de-novo output. 
+
+After transcript quantification using RSEM, we got a list of alignment bam file and quantification of each transcript.
+
+Detonate (we use function RSEM-EVAL) to calculate model based scores for the contribution of each contig to the assembly. Negatively scored contigs can be trimmed from the assembly.
+
+/proj/b2013028/INBOX/private/allshfile/rsemevalbam.sh
