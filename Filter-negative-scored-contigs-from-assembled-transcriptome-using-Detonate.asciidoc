@@ -7,16 +7,13 @@ Detonate (we use function RSEM-EVAL) to calculate model based scores for the con
     /proj/b2013028/INBOX/private/allshfile/rsemevalbam.sh
     
     #!/bin/bash
-
     #SBATCH -A b2013028
     #SBATCH -p core
     #SBATCH -n 8
     #SBATCH -t 72:00:00
     #SBATCH --mail-user=xuyue.yang@su.se
     #SBATCH --mail-type=ALL
-
     DATE_TIME=$(date +%Y-%m-%d_%H.%M)
-
     module load python
     module load bioinfo-tools
     module load perl
@@ -25,4 +22,4 @@ Detonate (we use function RSEM-EVAL) to calculate model based scores for the con
 
     cd /proj/b2013028/INBOX/private/rsemevalpusbam
 
-    parallel --retries 8 perl /proj/b2013028/INBOX/private/quality_detonate/detonate-1.11/rsem-eval/rsem-eval -calculate-score --bam --paired-end /proj/b2013028/INBOX/private/rsempusnew/pus"{}".bowtie2.bam /proj/b2013028/INBOX/private/denopusnew/trinity.pusnew/pustrinity/pus.Trinity_0305.fasta pus"{}" 741.94 ::: X8103 X8104 X8107 X8108 X8111 X8112 X107 X108 X117 X118 X119 X127 X128 X129 X130 X131 Y107 Y108 Y117 Y118 Y119 Y127 Y128 Y129 Y130 Y131 X6109 X6110 X6132
+    parallel --retries 8 perl /proj/b2013028/INBOX/private/quality_detonate/detonate-1.11/rsem-eval/rsem-eval -    calculate-score --bam --paired-end /proj/b2013028/INBOX/private/rsempusnew/pus"{}".bowtie2.bam     /proj/b2013028/INBOX/private/denopusnew/trinity.pusnew/pustrinity/pus.Trinity_0305.fasta pus"{}" 741.94 ::: X8103     X8104 X8107 X8108 X8111 X8112 X107 X108 X117 X118 X119 X127 X128 X129 X130 X131 Y107 Y108 Y117 Y118 Y119 Y127 Y128     Y129 Y130 Y131 X6109 X6110 X6132
