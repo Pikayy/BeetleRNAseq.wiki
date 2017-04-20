@@ -4,7 +4,7 @@ After transcript quantification using RSEM, we got a list of alignment bam file 
 
 Detonate (we use function RSEM-EVAL) to calculate model based scores for the contribution of each contig to the assembly. Negatively scored contigs can be trimmed from the assembly.
 
-###pus
+### pus
 
 ***First we need to calculate true transcript length distribution's parameters***
 
