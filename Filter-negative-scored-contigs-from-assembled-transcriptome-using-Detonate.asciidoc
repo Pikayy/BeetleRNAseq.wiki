@@ -62,7 +62,7 @@ Detonate (we use function RSEM-EVAL) to calculate model based scores for the con
 
 ***Output file showing scores for all the isoforms is stored in *.score.isoforms.results, last column (9th)contig_impact_score ***
 
-A python script which combine 9th column in all the files
+A python script which combine 9th column in all the files /proj/b2013028/INBOX/private/rsemevalcalm/makematrix.py 
 
 
     #! /usr/bin/env python
@@ -70,15 +70,14 @@ A python script which combine 9th column in all the files
     # invoke with column nr to extract as first parameter followed by
     # filenames. The files should all have the same number of rows
     # python makematrix.py column_nr file1 file2 ... filen
-    import sys
-    
+    import sys    
     col = int(sys.argv[1])
-    res = {}
-        
+    res = {}        
     for file_name in sys.argv[2:]:
         for line_nr, line in enumerate(open(file_name)):
-            res.setdefault(line_nr, []).append(line.strip().split('\t')[col-1])
-    
+            res.setdefault(line_nr, []).append(line.strip().split('\t')[col-1])    
     for line_nr in sorted(res):
         print '\t'.join(res[line_nr])
 
+
+    python makematrix.py 9 calmcontrol_12h_rep1.score.isoforms.results calmcontrol_12h_rep2.score.isoforms.results calmcontrol_1h_rep1.score.isoforms.results calmcontrol_1h_rep2.score.isoforms.results calmcontrol_1h_rep3.score.isoforms.results calmcontrol_1h_rep4.score.isoforms.results calmcontrol_1h_rep5.score.isoforms.results calmcontrol_1h_rep6.score.isoforms.results calmcontrol_24h_rep1.score.isoforms.results calmcontrol_24h_rep2.score.isoforms.results calmcontrol_24h_rep3.score.isoforms.results calmcontrol_24h_rep4.score.isoforms.results calmcontrol_4h_rep1.score.isoforms.results calmcontrol_4h_rep2.score.isoforms.results calmcontrol_4h_rep3.score.isoforms.results calmcontrol_4h_rep4.score.isoforms.results calmtreat_12h_rep1.score.isoforms.results calmtreat_12h_rep2.score.isoforms.results calmtreat_1h_rep1.score.isoforms.results calmtreat_1h_rep2.score.isoforms.results calmtreat_1h_rep3.score.isoforms.results calmtreat_1h_rep4.score.isoforms.results calmtreat_1h_rep5.score.isoforms.results calmtreat_1h_rep6.score.isoforms.results calmtreat_24h_rep1.score.isoforms.results calmtreat_24h_rep2.score.isoforms.results calmtreat_4h_rep1.score.isoforms.results calmtreat_4h_rep2.score.isoforms.results
