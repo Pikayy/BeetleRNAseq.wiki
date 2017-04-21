@@ -58,3 +58,27 @@ Detonate (we use function RSEM-EVAL) to calculate model based scores for the con
     module load gnuparallel/20150522    
     cd /proj/b2013028/INBOX/private/rsemevalcalm
     parallel --retries 8 perl /proj/b2013028/INBOX/private/quality_detonate/detonate-1.11/rsem-eval/rsem-eval-calculate-score --bam --paired-end /proj/b2013028/nobackup/xuyue2/rsemcalmnew/calm"{}".bowtie2.bam /proj/b2013028/INBOX/private/denocalmnew/trinity.calmnew/calm.Trinity_0305.fasta calm"{}" 626.34 ::: control_1h_rep1 control_1h_rep2 control_1h_rep3 control_1h_rep4 control_1h_rep5 control_1h_rep6 treat_1h_rep1 treat_1h_rep2 treat_1h_rep3 treat_1h_rep4 treat_1h_rep5 treat_1h_rep6 control_4h_rep1 control_4h_rep2 control_4h_rep3 control_4h_rep4 treat_4h_rep1 treat_4h_rep2 control_12h_rep1 control_12h_rep2 treat_12h_rep1 treat_12h_rep2 control_24h_rep1 control_24h_rep2 control_24h_rep3 control_24h_rep4 treat_24h_rep1 treat_24h_rep2
+
+
+***Output file showing scores for all the isoforms is stored in *.score.isoforms.results, last column (9th)contig_impact_score ***
+
+A python script which combine 9th column in all the files
+
+
+    #! /usr/bin/env python
+
+    # invoke with column nr to extract as first parameter followed by
+    # filenames. The files should all have the same number of rows
+    # python makematrix.py column_nr file1 file2 ... filen
+    import sys
+
+    col = int(sys.argv[1])
+    res = {}
+    
+    for file_name in sys.argv[2:]:
+        for line_nr, line in enumerate(open(file_name)):
+            res.setdefault(line_nr, []).append(line.strip().split('\t')[col-1])
+    
+    for line_nr in sorted(res):
+        print '\t'.join(res[line_nr])
+
