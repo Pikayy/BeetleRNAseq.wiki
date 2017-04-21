@@ -71,10 +71,10 @@ A python script which combine 9th column in all the files
     # filenames. The files should all have the same number of rows
     # python makematrix.py column_nr file1 file2 ... filen
     import sys
-
+    
     col = int(sys.argv[1])
     res = {}
-    
+        
     for file_name in sys.argv[2:]:
         for line_nr, line in enumerate(open(file_name)):
             res.setdefault(line_nr, []).append(line.strip().split('\t')[col-1])
