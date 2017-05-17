@@ -1,4 +1,6 @@
+## for each species, first we perform blast against drosophila proteome for that drosophila is well annotated and is quite close to our beetles. 
 
+Then use honey bee and tr
 
 
 After blast, out format 6 results looks like this:
