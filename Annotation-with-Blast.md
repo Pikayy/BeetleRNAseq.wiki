@@ -41,7 +41,7 @@ In order to get more information of all the blast hits, typically coverage, gene
 
     /sw/apps/bioinfo/trinity/2.1.0/milou/util/analyze_blastPlus_topHit_coverage.pl pusblastdroso.out6 /proj/b2013028/nobackup/xuyue2/pusf_0317.fasta drosoph.fasta
 
-print out the following format which includes all the information we need (name.out6.w_pct_hit_length).
+print out the following format which includes all the information we need (name.out6.w_pct_hit_length), pct_hit_len_aligned is the coverage.
 
     #qseqid	sseqid	pident	length	mismatch	gapopen	qstart	qend	sstart	send	evalue	bitscore	db_hit_len	pct_hit_len_aligned	hit_descr
     TRINITY_DN48025_c0_g1_i1	gi|7295806|gb|AAF51108.1|	51.92	52	25	0	49	204	1	52	3e-15	68.9	52	20.55	(AE003579) CG12795 gene product [Drosophila melanogaster]
