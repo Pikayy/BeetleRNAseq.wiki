@@ -1,10 +1,17 @@
-/sw/apps/bioinfo/trinity/2.1.0/milou/util/analyze_blastPlus_topHit_coverage.pl pusblastdroso.out6 /proj/b2013028/nobackup/xuyue2/pusf_0317.fasta drosoph.fasta
 
 
 
+After blast, out format 6 results looks like this:
 
-/sw/apps/bioinfo/trinity/2.1.0/milou/util/analyze_blastPlus_topHit_coverage.pl 
-print out the following format which includes all the information we need.
+    TRINITY_DN100008_c0_g1_i1	tr|D6X2E6|D6X2E6_TRICA	60.49	81	32	0	3	245	69	149	9e-35	119
+    TRINITY_DN100019_c0_g1_i1	tr|D6WXD7|D6WXD7_TRICA	30.00	200	111	9	271	795	236	431	2e-06	48.1
+    TRINITY_DN100036_c0_g1_i1	tr|D2A375|D2A375_TRICA	29.49	78	55	0	1	234	146	223	6e-09	52.0
+
+In order to get the info of the putative genes of all the blast match,
+
+    /sw/apps/bioinfo/trinity/2.1.0/milou/util/analyze_blastPlus_topHit_coverage.pl pusblastdroso.out6 /proj/b2013028/nobackup/xuyue2/pusf_0317.fasta drosoph.fasta
+
+print out the following format which includes all the information we need (name.out6.w_pct_hit_length).
 
     #qseqid	sseqid	pident	length	mismatch	gapopen	qstart	qend	sstart	send	evalue	bitscore	db_hit_len	pct_hit_len_aligned	hit_descr
     TRINITY_DN48025_c0_g1_i1	gi|7295806|gb|AAF51108.1|	51.92	52	25	0	49	204	1	52	3e-15	68.9	52	20.55	(AE003579) CG12795 gene product [Drosophila melanogaster]
