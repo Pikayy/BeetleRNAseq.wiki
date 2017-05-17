@@ -14,11 +14,11 @@ Nasonia(most close to the wasp) and Tribolium (most close to the beetle) proteom
 
     #make database
 
-    #/sw/apps/bioinfo/blast/2.2.31+/milou/bin/makeblastdb -in /proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium/Nasonia_vitripennis.fasta -dbtype prot
+    /sw/apps/bioinfo/blast/2.2.31+/milou/bin/makeblastdb -in /proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium/Nasonia_vitripennis.fasta -dbtype prot
 
-    #/sw/apps/bioinfo/blast/2.2.31+/milou/bin/makeblastdb -in /proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium/drosoph.fasta -dbtype prot
+    /sw/apps/bioinfo/blast/2.2.31+/milou/bin/makeblastdb -in /proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium/drosoph.fasta -dbtype prot
 
-    #/sw/apps/bioinfo/blast/2.2.31+/milou/bin/makeblastdb -in /proj/b2013028/nobackup/xuyue2/blast_honeybeeandtribolium/Tribolium_proteome -dbtype prot
+    /sw/apps/bioinfo/blast/2.2.31+/milou/bin/makeblastdb -in /proj/b2013028/nobackup/xuyue2/blast_honeybeeandtribolium/Tribolium_proteome -dbtype prot
 
     #run blast (write a for loop if there are too many reference databases.
 
