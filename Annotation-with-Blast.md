@@ -49,3 +49,9 @@ print out the following format which includes all the information we need (name.
     TRINITY_DN80918_c3_g1_i5	gi|7302122|gb|AAF57221.1|	64.29	84	30	0	513	764	150	233	8e-29	121	84	16.97	(AE003781) CG2201 gene product [Drosophila melanogaster]
     TRINITY_DN80415_c2_g3_i1	gi|7298039|gb|AAF53280.1|	58.85	192	66	4	43	579	465	656	2e-63	213	192	18.15	(AE003639) CG6263 gene product [Drosophila melanogaster]
     TRINITY_DN80616_c0_g1_i5	gi|7296030|gb|AAF51327.1|	56.64	858	306	13	7136	4725	24	869	0.0	971	846	35.98	(AE003584) CG7337 gene product [Drosophila melanogaster]
+
+
+### extract unique transcripts in wasps (coverage threshold 99.5%)
+awk '$14 > 99.5' calmblastdroso.out6.w_pct_hit_length | awk '{print $1}' > tribo99.5id
+awk '$14 > 99.5' calmblastnasonia.out6.w_pct_hit_length  | awk '{print $1}' > nasonia99.5id
+grep -F -x -v -f tribo99.5id nasonia99.5id > uniquenasonia99.5
