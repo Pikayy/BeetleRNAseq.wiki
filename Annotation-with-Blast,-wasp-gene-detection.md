@@ -64,6 +64,29 @@ print out the following format which includes all the information we need (name.
     #build index for quasi-mapping
 #/proj/b2013028/INBOX/private/salmonpus/Salmon-latest_linux_x86_64/bin/salmon index -t /proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium/waspgenecalm.fasta -i transcriptswaspcalm_index --type quasi -k 31
 
+    #run salmon, with both wasp genes detected by calm and pus
+
+    for i in control_1h_rep1 control_1h_rep2 control_1h_rep3 control_1h_rep4 control_1h_rep5 control_1h_rep6 treat_1h_rep1 treat_1h_rep2 treat_1h_rep3 treat_1h_rep4 treat_1h_rep5 treat_1h_rep6 control_4h_rep1 control_4h_rep2 control_4h_rep3 control_4h_rep4 treat_4h_rep1 treat_4h_rep2 control_12h_rep1 control_12h_rep2 treat_12h_rep1 treat_12h_rep2 control_24h_rep1 control_24h_rep2 control_24h_rep3 control_24h_rep4 treat_24h_rep1 treat_24h_rep2
+
+    do
+
+    /proj/b2013028/INBOX/private/salmonpus/Salmon-latest_linux_x86_64/bin/salmon quant -i /proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium/transcriptswaspcalm_index -l A -1 /proj/b2013028/INBOX/private/denocalm/"$i"_non_rRNA_1.fq.gz -2 /proj/b2013028/INBOX/private/denocalm/"$i"_non_rRNA_2.fq.gz --gcBias -o /proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium/"$i"_waspfilteredcalm_quant
+
+    /proj/b2013028/INBOX/private/salmonpus/Salmon-latest_linux_x86_64/bin/salmon quant -i /proj/b2013028/nobackup/xuyue2/salmonwasppus/transcriptspus_index -l A -1 /proj/b2013028/INBOX/private/denocalm/"$i"_non_rRNA_1.fq.gz -2 /proj/b2013028/INBOX/private/denocalm/"$i"_non_rRNA_2.fq.gz --gcBias -o /proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium/"$i"_waspfilteredcalmmaptopus_quant
 
 
-/proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium/waspgenecalm.fasta
+    done
+
+#Try with raw data
+
+
+    for i in control_1h_rep1 control_1h_rep2 control_1h_rep3 control_1h_rep4 control_1h_rep5 control_1h_rep6 control_1h_rep7 treat_1h_rep1 treat_1h_rep2 treat_1h_rep3 treat_1h_rep4 treat_1h_rep5 treat_1h_rep6 treat_1h_rep7 control_4h_rep1 control_4h_rep2 control_4h_rep3 control_4h_rep4 control_4h_rep5 treat_4h_rep1 treat_4h_rep2 treat_4h_rep3 treat_4h_rep4 control_12h_rep1 control_12h_rep2 treat_12h_rep1 treat_12h_rep2 control_24h_rep1 control_24h_rep2 control_24h_rep3 control_24h_rep4 treat_24h_rep1 treat_24h_rep2 treat_24h_rep3
+
+do
+/proj/b2013028/INBOX/private/salmonpus/Salmon-latest_linux_x86_64/bin/salmon quant -i /proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium/transcriptswaspcalm_index -l A -1 
+/proj/b2013028/INBOX/private/rawdatasoftlinkcalm/"$i".1.fastq.gz -2 
+/proj/b2013028/INBOX/private/rawdatasoftlinkcalm/"$i".2.fastq.gz --gcBias -o /proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium/"$i"_rawwaspfilteredcalm_quant
+
+done
+
+/proj/b2013028/INBOX/private/rawdatasoftlinkcalm
