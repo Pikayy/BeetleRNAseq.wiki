@@ -51,9 +51,19 @@ print out the following format which includes all the information we need (name.
     TRINITY_DN80616_c0_g1_i5	gi|7296030|gb|AAF51327.1|	56.64	858	306	13	7136	4725	24	869	0.0	971	846	35.98	(AE003584) CG7337 gene product [Drosophila melanogaster]
 
 
-### extract unique transcripts in wasps (coverage threshold 99.5%)
+### Extract unique transcripts in wasps (coverage threshold 99.5%)
     #go to /proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium
     awk '$14 > 99.5' calmblasttribo.out6.w_pct_hit_length | awk '{print $1}' > tribo99.5id
     awk '$14 > 99.5' calmblastnasonia.out6.w_pct_hit_length  | awk '{print $1}' > nasonia99.5id
     grep -F -x -v -f tribo99.5id nasonia99.5id > uniquenasonia99.5
     perl /proj/b2013028/nobackup/xuyue2/blastpus_honeybeeandtribolium/get_sequences.pl /proj/b2013028/INBOX/private/rsemevalcalm/calmf_0421.fasta /proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium/uniquenasonia99.5 waspgenecalm.fasta
+
+
+### Quantification using Salmon
+
+    #build index for quasi-mapping
+#/proj/b2013028/INBOX/private/salmonpus/Salmon-latest_linux_x86_64/bin/salmon index -t /proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium/waspgenecalm.fasta -i transcriptswaspcalm_index --type quasi -k 31
+
+
+
+/proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium/waspgenecalm.fasta
