@@ -7,7 +7,7 @@ for each species, first we perform blast against drosophila proteome for that dr
 Nasonia(most close to the wasp) and Tribolium (most close to the beetle) proteome were used to (hopefully) detect wasp genes in the assembly. 
 
 
-### Scripts for blast,take calmariensis as an example
+### Scripts for blast, taking Calmariensis as an example
 
 
     cd /proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium
@@ -20,7 +20,7 @@ Nasonia(most close to the wasp) and Tribolium (most close to the beetle) proteom
 
     /sw/apps/bioinfo/blast/2.2.31+/milou/bin/makeblastdb -in /proj/b2013028/nobackup/xuyue2/blast_honeybeeandtribolium/Tribolium_proteome -dbtype prot
 
-    #run blast (write a for loop if there are too many reference databases.
+    #run blast (write a for loop if there are too many reference databases)
 
     /sw/apps/bioinfo/blast/2.2.31+/milou/bin//blastx -query /proj/b2013028/INBOX/private/rsemevalcalm/calmf_0421.fasta -db /proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium/Nasonia_vitripennis.fasta -out calmblastnasonia.out6 -evalue 1e-5 -num_threads 8 -max_target_seqs 1 -outfmt 6
 
