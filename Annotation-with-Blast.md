@@ -39,7 +39,7 @@ After blast, out format 6 results looks like this:
 
 In order to get more information of all the blast hits, typically coverage, gene names and length.
 
-    /sw/apps/bioinfo/trinity/2.1.0/milou/util/analyze_blastPlus_topHit_coverage.pl pusblastdroso.out6 /proj/b2013028/nobackup/xuyue2/pusf_0317.fasta drosoph.fasta
+    /sw/apps/bioinfo/trinity/2.1.0/milou/util/analyze_blastPlus_topHit_coverage.pl /proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium/calmdroso.out6 /proj/b2013028/INBOX/private/rsemevalcalm/calmf_0421.fasta /proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium/drosoph.fasta
 
 print out the following format which includes all the information we need (name.out6.w_pct_hit_length), pct_hit_len_aligned is the coverage.
 
@@ -52,6 +52,8 @@ print out the following format which includes all the information we need (name.
 
 
 ### extract unique transcripts in wasps (coverage threshold 99.5%)
-    awk '$14 > 99.5' calmblastdroso.out6.w_pct_hit_length | awk '{print $1}' > tribo99.5id
+    #go to /proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium
+    awk '$14 > 99.5' calmblasttribo.out6.w_pct_hit_length | awk '{print $1}' > tribo99.5id
     awk '$14 > 99.5' calmblastnasonia.out6.w_pct_hit_length  | awk '{print $1}' > nasonia99.5id
     grep -F -x -v -f tribo99.5id nasonia99.5id > uniquenasonia99.5
+    perl /proj/b2013028/nobackup/xuyue2/blastpus_honeybeeandtribolium/get_sequences.pl /proj/b2013028/INBOX/private/rsemevalcalm/calmf_0421.fasta /proj/b2013028/nobackup/xuyue2/blastcalm_nasoniaandtribolium/uniquenasonia99.5 waspgenecalm.fasta
