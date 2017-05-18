@@ -52,6 +52,6 @@ print out the following format which includes all the information we need (name.
 
 
 ### extract unique transcripts in wasps (coverage threshold 99.5%)
-awk '$14 > 99.5' calmblastdroso.out6.w_pct_hit_length | awk '{print $1}' > tribo99.5id
-awk '$14 > 99.5' calmblastnasonia.out6.w_pct_hit_length  | awk '{print $1}' > nasonia99.5id
-grep -F -x -v -f tribo99.5id nasonia99.5id > uniquenasonia99.5
+    awk '$14 > 99.5' calmblastdroso.out6.w_pct_hit_length | awk '{print $1}' > tribo99.5id
+    awk '$14 > 99.5' calmblastnasonia.out6.w_pct_hit_length  | awk '{print $1}' > nasonia99.5id
+    grep -F -x -v -f tribo99.5id nasonia99.5id > uniquenasonia99.5
