@@ -1,6 +1,10 @@
-Manual of using SortMeRNA for rRNA removal can be found here
+Programme needed: [SortMeRNA](http://bioinfo.lifl.fr/RNA/sortmerna/)
 
-https://github.com/biomendi/QUICK-GUIDE-TO-BUILD-DE-NOVO-ASSEMBLIES/wiki/rRNA-removal
+To maximize the quality of the reads, it is important to remove as much ribosomal RNA (rRNA) as possible. Wet-lab protocols to extract mRNA usually include a rRNA removal step. Even so, this step is not fully sensitive and rRNA carryover can occur. So, we recommend to do an additional rRNA filtering. We filtered our raw FASTQ reads against the 8 default rRNA databases using SORTMERNA-v2.1 to remove possible ribosomal RNA (rRNA) contamination.
+
+First, we indexed the rRNA databases:
+
+
 
 First creat a symbolic link of all your reads to your working directory:
     
