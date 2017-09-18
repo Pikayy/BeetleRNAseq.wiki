@@ -1,6 +1,6 @@
 Programme needed: [SortMeRNA](http://bioinfo.lifl.fr/RNA/sortmerna/)
 
-`To maximize the quality of the reads, it is important to remove as much ribosomal RNA (rRNA) as possible. Wet-lab protocols to extract mRNA usually include a rRNA removal step.` Even so, this step is not fully sensitive and rRNA carryover can occur. So, we recommend to do an additional rRNA filtering. We filtered our raw FASTQ reads against the 8 default rRNA databases using SORTMERNA-v2.1 to remove possible ribosomal RNA (rRNA) contamination.
+To maximize the quality of the reads, it is important to remove as much ribosomal RNA (rRNA) as possible. Wet-lab protocols to extract mRNA usually include a rRNA removal step. Even so, this step is not fully sensitive and rRNA carryover can occur. So, we recommend to do an additional rRNA filtering. We filtered our raw FASTQ reads against the 8 default rRNA databases using SORTMERNA-v2.1 to remove possible ribosomal RNA (rRNA) contamination.
 
 Before we start, we creat a symbolic link of all your reads to your working directory:
     
@@ -49,22 +49,28 @@ Third, we filtered the rRNA from our reads by running SortMeRNA
 
 Parameters are defined as follows:
 
-* `> > --ref:` FASTA reference file, index file.
+* `--ref:` FASTA reference file, index file.
 * `--reads:` reads file.
-    --num_alignments 1: report only first alignment per read.
-    --fastx: output FASTA/FASTQ file.
-    --aligned reads_rRNA: rRNA reads.
-    --other reads_non_rRNA: rRNA-free reads.
-    --log: output overall statistics.
-    -a 8: number of threats to use.
-    -m 64000: amount of RAM for loading reads into memory.
-    --paired_in: specifies paired data.
-    -v: verbose.
+* `--num_alignments 1:` report only first alignment per read.
+* `--fastx:` output FASTA/FASTQ file.
+* `--aligned reads_rRNA:` rRNA reads.
+* `--other reads_non_rRNA:` rRNA-free reads.
+* `--log:` output overall statistics.
+* `-a 8:` number of threats to use.
+* `-m 64000:` amount of RAM for loading reads into memory.
+* `--paired_in:` specifies paired data.
+* `-v:` verbose.
 
 After running sormerna, we need to unmerge the reads:
    
     for i in XXXXX #names of your sample
 
-    do /proj/b2013028/nobackup/xuyue/gene_annotation/longestpus/rRNAremoval/sortmerna-2.1/scripts/unmerge-paired-reads.sh "$i"_non_rRNA.fq "$i"_non_rRNA_1.fq "$i"_non_rRNA_2.fq
+    do /path_to_sortmerna/scripts/unmerge-paired-reads.sh "$i"_non_rRNA.fq "$i"_non_rRNA_1.fq "$i"_non_rRNA_2.fq
 
     done
+
+
+At this point, for each sample we obtained two rRNA-free files:
+
+    samplename_non_rRNA_1.fq
+    samplename_non_rRNA_2.fq
