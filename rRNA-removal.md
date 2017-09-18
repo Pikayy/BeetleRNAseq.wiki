@@ -2,32 +2,52 @@ Programme needed: [SortMeRNA](http://bioinfo.lifl.fr/RNA/sortmerna/)
 
 To maximize the quality of the reads, it is important to remove as much ribosomal RNA (rRNA) as possible. Wet-lab protocols to extract mRNA usually include a rRNA removal step. Even so, this step is not fully sensitive and rRNA carryover can occur. So, we recommend to do an additional rRNA filtering. We filtered our raw FASTQ reads against the 8 default rRNA databases using SORTMERNA-v2.1 to remove possible ribosomal RNA (rRNA) contamination.
 
-First, we indexed the 8 rRNA databases:
-
-    /path_to_sortmerna/indexdb_rna --ref \
-/path_to_sortmerna/rRNA_databases/silva-bac-16s-id90.fasta,/path_to_sortmerna/index/silva-bac-16s-db:\
-/path_to_sortmerna/rRNA_databases/silva-bac-23s-id98.fasta,/path_to_sortmerna/index/silva-bac-23s-db:\
-/path_to_sortmerna/rRNA_databases/silva-arc-16s-id95.fasta,/path_to_sortmerna/index/silva-arc-16s-db:\
-/path_to_sortmerna/rRNA_databases/silva-arc-23s-id98.fasta,/path_to_sortmerna/index/silva-arc-23s-db:\
-/path_to_sortmerna/rRNA_databases/silva-euk-18s-id95.fasta,/path_to_sortmerna/index/silva-euk-18s-db:\
-/path_to_sortmerna/rRNA_databases/silva-euk-28s-id98.fasta,/path_to_sortmerna/index/silva-euk-28s:\
-/path_to_sortmerna/rRNA_databases/rfam-5s-database-id98.fasta,/path_to_sortmerna/index/rfam-5s-db:\
-/path_to_sortmerna/rRNA_databases/rfam-5.8s-database-id98.fasta,/path_to_sortmerna/index/rfam-5.8s-db
-
-
-First creat a symbolic link of all your reads to your working directory:
+Before we start, we creat a symbolic link of all your reads to your working directory:
     
     for i in /proj/b2013028/INBOX/P.Hamback_14_01/**/pus*/*.fastq
     do ln -s $i
     done
 
-As we have illumina pair-ended reads which ends with 1.fasta and 2.fasta respectively, we need to merge them before feeding the read to sormerna: 
 
-    for i in XXXXX # names of your sample
+For SortMeRNA to work, we first need to index the 8 rRNA databases:
+
+    /path_to_sortmerna/indexdb_rna --ref \
+    /path_to_sortmerna/rRNA_databases/silva-bac-16s-id90.fasta,/path_to_sortmerna/index/silva-bac-16s-db:\
+    /path_to_sortmerna/rRNA_databases/silva-bac-23s-id98.fasta,/path_to_sortmerna/index/silva-bac-23s-db:\
+    /path_to_sortmerna/rRNA_databases/silva-arc-16s-id95.fasta,/path_to_sortmerna/index/silva-arc-16s-db:\
+    /path_to_sortmerna/rRNA_databases/silva-arc-23s-id98.fasta,/path_to_sortmerna/index/silva-arc-23s-db:\
+    /path_to_sortmerna/rRNA_databases/silva-euk-18s-id95.fasta,/path_to_sortmerna/index/silva-euk-18s-db:\
+    /path_to_sortmerna/rRNA_databases/silva-euk-28s-id98.fasta,/path_to_sortmerna/index/silva-euk-28s:\
+    /path_to_sortmerna/rRNA_databases/rfam-5s-database-id98.fasta,/path_to_sortmerna/index/rfam-5s-db:\
+    /path_to_sortmerna/rRNA_databases/rfam-5.8s-database-id98.fasta,/path_to_sortmerna/index/rfam-5.8s-db
+
+
+
+Second, we merged our reads: As we have illumina pair-ended reads which ends with 1.fasta and 2.fasta respectively, we need to merge them before feeding the read to SortMeRNA: 
+
+    for i in XXXXX # all names of your sample
 
     do /proj/b2013028/nobackup/xuyue/gene_annotation/longestpus/rRNAremoval/sortmerna-2.1/scripts/merge-paired-reads.sh /home/xuyue/beetle/rawdatapus/$i.1.fastq /home/xuyue/beetle/rawdatapus/$i.2.fastq "$i"merge.fq
    
     done
+
+
+Third, we filtered the rRNA from our reads by running SortMeRNA
+
+    /path_to_sortmerna/sormerna --ref \
+    /path_to_sortmerna/rRNA_databases/silva-bac-16s-id90.fasta,/path_to_sortmerna/index/silva-bac-16s-db:\
+    /path_to_sortmerna/rRNA_databases/silva-bac-23s-id98.fasta,/path_to_sortmerna/index/silva-bac-23s-db:\
+    /path_to_sortmerna/rRNA_databases/silva-arc-16s-id95.fasta,/path_to_sortmerna/index/silva-arc-16s-db:\
+    /path_to_sortmerna/rRNA_databases/silva-arc-23s-id98.fasta,/path_to_sortmerna/index/silva-arc-23s-db:\
+    /path_to_sortmerna/rRNA_databases/silva-euk-18s-id95.fasta,/path_to_sortmerna/index/silva-euk-18s-db:\
+    /path_to_sortmerna/rRNA_databases/silva-euk-28s-id98.fasta,/path_to_sortmerna/index/silva-euk-28s:\
+    /path_to_sortmerna/rRNA_databases/rfam-5s-database-id98.fasta,/path_to_sortmerna/index/rfam-5s-db:\
+    /path_to_sortmerna/rRNA_databases/rfam-5.8s-database-id98.fasta,/path_to_sortmerna/index/rfam-5.8s-db \
+--reads /path_to_raw_data/reads_interleaved.fq --num_alignments 1 \
+--fastx --aligned reads_rRNA --other reads_non_rRNA --log -a 8 -m 64000 --paired_in -v
+
+
+
 
 After running sormerna, we need to unmerge the reads:
    
