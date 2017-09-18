@@ -34,20 +34,31 @@ Second, we merged our reads: As we have illumina pair-ended reads which ends wit
 
 Third, we filtered the rRNA from our reads by running SortMeRNA
 
-    /path_to_sortmerna/sormerna --ref \
-    /path_to_sortmerna/rRNA_databases/silva-bac-16s-id90.fasta,/path_to_sortmerna/index/silva-bac-16s-db:\
-    /path_to_sortmerna/rRNA_databases/silva-bac-23s-id98.fasta,/path_to_sortmerna/index/silva-bac-23s-db:\
-    /path_to_sortmerna/rRNA_databases/silva-arc-16s-id95.fasta,/path_to_sortmerna/index/silva-arc-16s-db:\
-    /path_to_sortmerna/rRNA_databases/silva-arc-23s-id98.fasta,/path_to_sortmerna/index/silva-arc-23s-db:\
-    /path_to_sortmerna/rRNA_databases/silva-euk-18s-id95.fasta,/path_to_sortmerna/index/silva-euk-18s-db:\
-    /path_to_sortmerna/rRNA_databases/silva-euk-28s-id98.fasta,/path_to_sortmerna/index/silva-euk-28s:\
-    /path_to_sortmerna/rRNA_databases/rfam-5s-database-id98.fasta,/path_to_sortmerna/index/rfam-5s-db:\
-    /path_to_sortmerna/rRNA_databases/rfam-5.8s-database-id98.fasta,/path_to_sortmerna/index/rfam-5.8s-db \
---reads /path_to_raw_data/reads_interleaved.fq --num_alignments 1 \
---fastx --aligned reads_rRNA --other reads_non_rRNA --log -a 8 -m 64000 --paired_in -v
+    for i in XXXXX # all names of your sample
+    do
 
+/path_to_sortmerna/sortmerna --ref /path_to_sortmerna/rRNA_databases/silva-bac-16s-id90.fasta,/path_to_sortmerna/index/silva-bac-16s-db:\
+/path_to_sortmerna/rRNA_databases/silva-bac-23s-id98.fasta,/path_to_sortmerna/index/silva-bac-23s-db:\
+/path_to_sortmerna/rRNA_databases/silva-arc-16s-id95.fasta,/path_to_sortmerna/index/silva-arc-16s-db:\
+/path_to_sortmerna/rRNA_databases/silva-arc-23s-id98.fasta,/path_to_sortmerna/index/silva-arc-23s-db:\
+/path_to_sortmerna/rRNA_databases/silva-euk-18s-id95.fasta,/path_to_sortmerna/index/silva-euk-18s-db:\
+/path_to_sortmerna/rRNA_databases/silva-euk-28s-id98.fasta,/path_to_sortmerna/index/silva-euk-28s:\
+/path_to_sortmerna/rRNA_databases/rfam-5s-database-id98.fasta,/path_to_sortmerna/index/rfam-5s-db:\
+/path_to_sortmerna/rRNA_databases/rfam-5.8s-database-id98.fasta,/path_to_sortmerna/index/rfam-5.8s-db --reads /Path_to_merged_RNAreads/"$i"merge.fq --num_alignments 1 --fastx --aligned "$i"rRNA.fq --other "$i"_non_rRNA --log -a 16 -m 64000 --paired_in -v
 
+Parameters are defined as follows:
 
+--ref: FASTA reference file, index file.
+--reads: reads file.
+--num_alignments 1: report only first alignment per read.
+--fastx: output FASTA/FASTQ file.
+--aligned reads_rRNA: rRNA reads.
+--other reads_non_rRNA: rRNA-free reads.
+--log: output overall statistics.
+-a 8: number of threats to use.
+-m 64000: amount of RAM for loading reads into memory.
+--paired_in: specifies paired data.
+-v: verbose.
 
 After running sormerna, we need to unmerge the reads:
    
