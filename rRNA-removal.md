@@ -49,8 +49,8 @@ Third, we filtered the rRNA from our reads by running SortMeRNA
 
 Parameters are defined as follows:
 
-    * --ref: FASTA reference file, index file.
-    * --reads: reads file.
+* --ref: FASTA reference file, index file.
+* --reads: reads file.
     --num_alignments 1: report only first alignment per read.
     --fastx: output FASTA/FASTQ file.
     --aligned reads_rRNA: rRNA reads.
