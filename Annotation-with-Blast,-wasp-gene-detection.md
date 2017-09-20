@@ -1,10 +1,14 @@
+In this chapter we will first annotate the denovo assembly using Drosophila database. Next we will blast the assmbly against Nasonia and Tribolium to detect wasp genes in the beetle transcriptome
+
+
 ### Blast against drosophila
 
 for each species, first we perform blast against drosophila proteome for that drosophila is well annotated and is quite close to our beetles. 
 
 
 ### Blast against Nasonia and Tribolium to detect wasp genes in the beetle transcriptome
-Nasonia(most close to the wasp) and Tribolium (most close to the beetle) proteome were used to (hopefully) detect wasp genes in the assembly. 
+
+Nasonia (most close to the wasp) and Tribolium (most close to the beetle) proteome were used to (hopefully) detect wasp genes in the assembly. 
 
 
 ### Scripts for blast, taking Calmariensis as an example
