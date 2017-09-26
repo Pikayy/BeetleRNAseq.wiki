@@ -1,5 +1,3 @@
-![](https://github.com/xuuuuuuuuya/beetleRNAseq/blob/master/pus_4h.pdf)
-
 Welcome to the beetleRNAseq wiki!
 
 Pus
