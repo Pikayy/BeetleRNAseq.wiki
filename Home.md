@@ -1,5 +1,3 @@
-![ggg](https://github.com/xuuuuuuuuya/beetleRNAseq/blob/master/bunny.jpg)
-
 Welcome to the beetleRNAseq wiki!
 
 Pus
